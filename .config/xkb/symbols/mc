@@ -4,7 +4,7 @@ xkb_symbols "basic" {
 
     name[Group1] = "Minecraft";
     key <AE03> { [ s    , S     ] }; // 3 > s
-    key <AE01> { [ colon, colon ] }; // 1 > :
+    // key <AE01> { [ colon, colon ] }; // 1 > :
 
     key <LALT> { [ v    ,     V ] };
 
@@ -18,8 +18,8 @@ xkb_symbols "basic" {
     key <AC03> { [ U00E1, U00C1 ] }; // d > á, Á
     key <AC04> { [ U00F4, U0168 ] }; // f > ô, Ũ
 
-    key <AB01> { [ U00E0, U1ECE ] }; // z > ắ, Ỏ
-    key <AB02> { [ m    , X     ] }; // x > à, X
+    key <AB01> { [ U00E0, U1ECE ] }; // z > à, Ỏ
+    key <AB02> { [ m    , X     ] }; // x > m, X
     key <AB03> { [ c    , U00D9 ] }; // c > c, Ù
     key <AB04> { [ U00EC, U1EBA ] }; // v > ì, Ẻ
 };

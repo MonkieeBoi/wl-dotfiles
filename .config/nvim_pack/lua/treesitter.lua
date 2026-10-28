@@ -6,6 +6,12 @@ local ensure_installed = {
     "dockerfile"
 }
 
+vim.filetype.add({
+  extension = {
+    njk = "html",
+  },
+})
+
 treesitter.install(ensure_installed)
 
 vim.api.nvim_create_autocmd("FileType", {

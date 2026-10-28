@@ -21,6 +21,7 @@ local config = {
         repeat_delay = 300,
         remaps = {
             ["MB4"] = "Backspace",
+            -- ["MB5"] = "Enter",
         }
     },
     theme = {
@@ -115,11 +116,18 @@ local ninb = function()
 end
 
 local crafting = true
+local off_text = nil
 
 local toggle_layout = function()
     waywall.set_keymap({
         layout = crafting and layout or "",
     })
+    if crafting and off_text then
+        off_text:close()
+        off_text = nil
+    elseif not crafting then
+        off_text = waywall.text("searchcrafting off", { x = 10, y = 360, color = "#FFFFFF", size = 4 })
+    end
     crafting = not crafting
 end
 

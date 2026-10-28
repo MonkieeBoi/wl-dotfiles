@@ -17,6 +17,17 @@ vim.lsp.config("*", { capabilities = capabilities })
 
 vim.lsp.config("lua_ls", { settings = { Lua = { diagnostics = { globals = { "vim" } } } } })
 
+vim.lsp.config("rust_analyzer", {
+    settings = {
+        ["rust-analyzer"] = {
+            check = {
+                command = "clippy",
+                extraArgs = { "--", "-W", "clippy::pedantic" },
+            },
+        },
+    },
+})
+
 vim.lsp.config("jdtls", { settings = { java = { autobuild = { enabled = false } } } })
 
 vim.lsp.config("pylsp", {

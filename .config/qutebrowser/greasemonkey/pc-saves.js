@@ -43,7 +43,7 @@
   GM_addStyle(`#select-S { background-color: ${colors[4]}; }`);
   GM_addStyle(`#select-Z { background-color: ${colors[5]}; }`);
   GM_addStyle(`#select-O { background-color: ${colors[6]}; }`);
-  GM_addStyle(`#label-hide-solves { cursor: pointer; user-select: none; margin-top: 10px; }`);
+  GM_addStyle(`#label-hide-solves { cursor: pointer; user-select: none; }`);
   GM_addStyle(`#hide-solves-checkbox { cursor: pointer; }`);
   GM_addStyle(`#save-summary {
     display: none;
@@ -63,7 +63,7 @@
   }`);
 
   window.addEventListener("load", function () {
-    document.querySelector('input[name="physics"][value="TETRIO"]').checked = true;
+    document.querySelector('input[name="physics"][value="Jstris"]').checked = true;
 
     var solutionsNode = document.getElementById("solutions");
 
@@ -73,26 +73,6 @@
       summaryContainer,
       solutionsNode.nextSibling,
     );
-
-    // Add save selection
-    var label = document.createElement("label");
-    label.id = "label-save";
-    label.innerHTML = "Save ";
-    document.querySelectorAll("#query > div:nth-child(6)")[0].appendChild(
-      label,
-    );
-
-    var selectOptions = ["All", ...pieces];
-
-    for (var i = 0; i < selectOptions.length; i++) {
-      var button = document.createElement("button");
-      button.textContent = selectOptions[i];
-      button.onclick = function () {
-        selectSave(this.textContent);
-      };
-      button.id = `select-${selectOptions[i]}`;
-      label.appendChild(button);
-    }
 
     var summaryLabel = document.createElement("label");
     summaryLabel.id = "label-hide-solves";
@@ -105,7 +85,9 @@
     };
     summaryLabel.appendChild(hideSolvesCheckbox);
     summaryLabel.appendChild(document.createTextNode(" Hide solves"));
-    label.parentElement.appendChild(summaryLabel);
+    document.querySelectorAll("#query > div:nth-child(6)")[0].appendChild(
+      summaryLabel,
+    );
 
     // Current filter state
     var hideSolves = false;
@@ -158,14 +140,12 @@
     }
 
     function refreshSavesView() {
-      if (!hideSolves) return;
-      var any = updateSummary();
-      if (any) {
-        solutionsNode.style.display = "none";
-        summaryContainer.style.display = "flex";
-      } else {
+      if (!hideSolves || !updateSummary()) {
         solutionsNode.style.display = "";
         summaryContainer.style.display = "none";
+      } else {
+        solutionsNode.style.display = "none";
+        summaryContainer.style.display = "flex";
       }
     }
 

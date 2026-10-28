@@ -74,9 +74,24 @@ vim.keymap.set("n", "<leader>fw", function() MiniPick.builtin.grep({ pattern = "
 vim.keymap.set("n", "<leader>fh", function() MiniPick.builtin.help() end, { desc = "Mini Help" })
 vim.keymap.set("n", "<leader>fk", function() MiniExtra.pickers.keymaps() end, { desc = "Search keymaps" })
 
-require("mini.completion").setup({
+local MiniCompletion = require("mini.completion")
+
+local kind_priority = setmetatable({
+    Snippet = 1,
+}, {
+    __index = function() return 50 end
+})
+
+local process_items = function(items, base)
+    return MiniCompletion.default_process_items(items, base, {
+        kind_priority = kind_priority
+    })
+end
+
+MiniCompletion.setup({
     lsp_completion = {
         auto_setup = true,
+        process_items = process_items,
     },
     mappings = {
         scroll_down = "<C-d>",
