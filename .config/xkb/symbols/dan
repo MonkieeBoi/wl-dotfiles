@@ -1,0 +1,20 @@
+partial alphanumeric_keys
+xkb_symbols "basic" {
+    name[Group1]= "Minecraft";
+    include "us"
+
+    key <AD01> { [ e, B ] };
+    key <AD02> { [ h, U ] };
+    key <AD03> { [ d, E ] };
+    key <AD04> { [ k, U00C5 ] };
+
+    key <AC01> { [ a, P ] };
+    key <AC02> { [ o, I ] };
+    key <AC03> { [ n, S ] };
+    key <AC04> { [ r, V ] };
+
+    key <AB01> { [ U002D, Z ] };
+    key <AB02> { [ U00F8, U00D8 ] };
+    key <AB03> { [ j, VoidSymbol ] };
+    key <AB04> { [ t, U00C6 ] };
+};
