@@ -3,18 +3,18 @@ xkb_symbols "basic" {
     name[Group1]= "Minecraft";
     include "us"
 
-    key <AD01> { [ e, B ] };
-    key <AD02> { [ h, U ] };
-    key <AD03> { [ d, E ] };
-    key <AD04> { [ k, U00C5 ] };
+    key <AD01> { [ t, T ] };
+    key <AD02> { [ s, K ] };
+    key <AD03> { [ r, U00C5 ] };
+    key <AD04> { [ v, U00C6 ] };
 
-    key <AC01> { [ a, P ] };
-    key <AC02> { [ o, I ] };
-    key <AC03> { [ n, S ] };
-    key <AC04> { [ r, V ] };
+    key <AC01> { [ U00F8, B ] };
+    key <AC02> { [ h, U ] };
+    key <AC03> { [ n, E ] };
+    key <AC04> { [ d, D ] };
 
-    key <AB01> { [ U002D, Z ] };
-    key <AB02> { [ U00F8, U00D8 ] };
-    key <AB03> { [ j, VoidSymbol ] };
-    key <AB04> { [ t, U00C6 ] };
+    key <AB01> { [ a, A ] };
+    key <AB02> { [ o, O ] };
+    key <AB03> { [ e, L ] };
+    key <AB04> { [ p, U002D ] };
 };
