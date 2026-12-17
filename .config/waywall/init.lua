@@ -2,7 +2,7 @@ local waywall = require("waywall")
 local helpers = require("waywall.helpers")
 
 local home_dir = os.getenv("HOME")
-local layout = "mc"
+local layout = "dan"
 
 local read_file = function(name)
     local file = io.open(home_dir .. "/.config/waywall/" .. name, "r")
@@ -21,7 +21,7 @@ local config = {
         repeat_delay = 300,
         remaps = {
             ["MB4"] = "Backspace",
-            -- ["MB5"] = "Enter",
+            ["MB5"] = "Home",
         }
     },
     theme = {
@@ -40,15 +40,15 @@ local config = {
 -- Eye magnifier
 helpers.res_mirror(
     {
-        src = {x = 162,     y = 7902,   w = 60,     h = 580},
-        dst = {x = 68,       y = 315,    w = 700,    h = 450},
+        src = {x = 177,     y = 7902,   w = 30,     h = 580},
+        dst = {x = 0,       y = 315,    w = 768,    h = 450},
     },
     384, 16384
 )
 helpers.res_image(
-    home_dir .. "/Pictures/boatoverlay.png",
+    home_dir .. "/Pictures/measuring_overlay.png",
     {
-        dst = {x = 68,       y = 315,    w = 700,    h = 450},
+        dst = {x = 0,       y = 315,    w = 768,    h = 450},
     },
     384, 16384
 )
@@ -69,6 +69,31 @@ helpers.res_mirror({
     dst = { x = 1150, y = 650, w = 504, h = 252 },
     shader = "pie_chart",
 }, 350, 900)
+
+-- -- Glowdar
+-- local resolution = { x = 1920, y = 1080 }
+-- local glowdar = { x = 1668, y = 730, size = 5, shadow = 2 }
+--
+-- for i = 0, 3, 1 do
+--     helpers.res_mirror( -- mob_spawner
+--         {
+--             src = { x = resolution.x - 93, y = resolution.y - 221 + 8 * i, w = 33, h = 9 },
+--             dst = { x = glowdar.x, y = glowdar.y, w = 33 * glowdar.size, h = 9 * glowdar.size },
+--             depth = 3,
+--             color_key = { input = "#4de1ca", output = "#FFFFFF" }
+--         },
+--         0, 0
+--     )
+--     helpers.res_mirror(     -- mob_spawner
+--         {
+--             src = { x = resolution.x - 93, y = resolution.y - 221 + 8 * i, w = 33, h = 9 },
+--             dst = { x = glowdar.x + glowdar.shadow, y = glowdar.y + glowdar.shadow, w = 33 * glowdar.size, h = 9 * glowdar.size },
+--             depth = 2,
+--             color_key = { input = "#4de1ca", output = "#000000" }
+--         },
+--         0, 0
+--     )
+-- end
 
 local ingame_override = false
 

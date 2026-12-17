@@ -41,7 +41,7 @@ export LESS_TERMCAP_us=$'\e[1;4;31m'
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
 alias config='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 alias nit='git --git-dir=$HOME/.nix-config/ --work-tree=/etc/nixos'
-alias vi='nvim'
+alias nv='nvim'
 alias py='python'
 alias tsm='transmission-remote'
 alias dvtm='dvtm -m ^w'
@@ -49,6 +49,7 @@ alias t='tmuxify'
 alias onefetch='onefetch -t 2 7 7 4 4 7'
 alias bo='boilerplate'
 alias g='git'
+alias vi='NVIM_APPNAME=nvim_pack nvim'
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.

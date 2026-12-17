@@ -3,7 +3,7 @@ xkb_symbols "basic" {
     name[Group1]= "Minecraft";
     include "us"
 
-    key <AD01> { [ t, T ] };
+    key <AD01> { [ t, F ] };
     key <AD02> { [ s, K ] };
     key <AD03> { [ r, U00C5 ] };
     key <AD04> { [ v, U00C6 ] };
